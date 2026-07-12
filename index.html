@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON ARCADE — 13 Classic Games</title>
+<meta name="description" content="13 hand-crafted classic arcade games rebuilt for the browser: Pac-Man, Tetris, Snake, Breakout, Space Invaders, Asteroids and more. Synth audio, local leaderboards, pure canvas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👾</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div id="logo" title="Back to all games">
+    <span class="logo-icon">▲</span> NEON<span class="logo-accent">ARCADE</span>
+  </div>
+  <div class="top-actions">
+    <button id="btn-sound-top" class="icon-btn" title="Toggle sound">🔊 SOUND ON</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-badge">INSERT COIN · 13 HAND-CRAFTED CLASSICS</div>
+    <h1>NEON <span>ARCADE</span></h1>
+    <p class="hero-sub">Timeless arcade legends rebuilt from scratch for your browser —
+    pure canvas graphics, synthesized retro sound and local leaderboards. No downloads, no ads, just play.</p>
+    <div class="hero-meta">
+      <span class="chip">⌨ Keyboard &amp; mouse</span>
+      <span class="chip">🔊 Synth audio engine</span>
+      <span class="chip">🏆 Local leaderboards</span>
+      <span class="chip">💾 No install</span>
+    </div>
+  </section>
+  <div id="grid"></div>
+  <footer id="foot">
+    Built with vanilla JavaScript &amp; Canvas — no engines, no image assets, every pixel drawn in code.
+    Scores and settings are stored locally in your browser.
+  </footer>
+</main>
+
+<main id="gameview" hidden>
+  <div id="stage-col">
+    <div id="stage-wrap">
+      <canvas id="stage" width="960" height="640"></canvas>
+      <div id="scanlines"></div>
+      <div id="overlay" class="overlay"></div>
+    </div>
+    <div id="stage-hint"><b>P</b> / <b>ESC</b> — pause &nbsp;·&nbsp; <b>ENTER</b> — start / play again</div>
+  </div>
+
+  <aside id="sidebar">
+    <div class="side-head">
+      <h2 id="g-title">GAME</h2>
+      <p id="g-tag"></p>
+    </div>
+
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span class="hud-value" id="hud-score">0</span></div>
+      <div class="hud-box"><span class="hud-label">BEST</span><span class="hud-value best" id="hud-best">0</span></div>
+    </div>
+    <div id="hud-stats"></div>
+
+    <section class="side-sec">
+      <h3>Controls</h3>
+      <table id="g-controls"></table>
+    </section>
+
+    <section class="side-sec">
+      <h3>How to play</h3>
+      <ul id="g-howto"></ul>
+    </section>
+
+    <section class="side-sec">
+      <h3 id="g-lb-title">🏆 Leaderboard</h3>
+      <ol id="g-lb"></ol>
+    </section>
+
+    <div class="side-btns">
+      <button id="btn-restart" class="btn">↻ Restart</button>
+      <button id="btn-sound" class="btn">🔊 Sound</button>
+      <button id="btn-menu" class="btn ghost">◄ All games</button>
+    </div>
+  </aside>
+</main>
+
+<script src="js/audio.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/games/pacman.js"></script>
+<script src="js/games/tetris.js"></script>
+<script src="js/games/snake.js"></script>
+<script src="js/games/breakout.js"></script>
+<script src="js/games/invaders.js"></script>
+<script src="js/games/asteroids.js"></script>
+<script src="js/games/pong.js"></script>
+<script src="js/games/frogger.js"></script>
+<script src="js/games/flappy.js"></script>
+<script src="js/games/g2048.js"></script>
+<script src="js/games/minesweeper.js"></script>
+<script src="js/games/memory.js"></script>
+<script src="js/games/simon.js"></script>
+<script>window.addEventListener('DOMContentLoaded', () => App.init());</script>
+</body>
+</html>
